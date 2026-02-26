@@ -1,14 +1,20 @@
 # ios-widgetkit-20260226-140819-g3nk7s
 
-Minimal SwiftUI iOS app + WidgetKit extension that demonstrates a timeline-driven Home Screen widget.
+SwiftUI Pomodoro app + WidgetKit extension.
 
 ## Selected Feature
 - WidgetKit
 
-## What This Demonstrates
-- A `TimelineProvider` generating hourly timeline entries.
-- A `Widget` with `StaticConfiguration` supporting small and medium families.
-- A SwiftUI host app that explains how to add and test the widget.
+## What This App Does
+- Manage multiple projects.
+- Add task items per project.
+- Pick one active task for tracking focus sessions.
+- Run a Pomodoro cycle (25-minute focus, 5-minute short break).
+- Automatically increment completed Pomodoro count on the active task after each completed focus session.
+
+## Widget
+- Includes a WidgetKit extension with a timeline-based "Focus Pulse" widget.
+- Widget rotates motivational focus prompts hourly.
 
 ## Apple Documentation Used
 - https://developer.apple.com/documentation/widgetkit
@@ -17,5 +23,6 @@ Minimal SwiftUI iOS app + WidgetKit extension that demonstrates a timeline-drive
 
 ## Run
 1. Open `ios-widgetkit-20260226-140819-g3nk7s.xcodeproj` in Xcode.
-2. Run the main app target on an iOS simulator.
-3. Add the "Focus Pulse" widget from the widget gallery.
+2. Run the app target on an iOS simulator.
+3. Create a project and add tasks.
+4. Start the timer and track Pomodoros on your active task.
