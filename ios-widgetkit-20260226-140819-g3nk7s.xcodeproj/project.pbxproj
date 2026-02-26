@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -42,11 +42,11 @@
 
 /* Begin PBXFileReference section */
 		023887BD17025775D0FCBA07 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		16F738FCFF0D043BE59F7170 /* ios-widgetkit-20260226-140819-g3nk7s.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "ios-widgetkit-20260226-140819-g3nk7s.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		16F738FCFF0D043BE59F7170 /* ios-widgetkit-20260226-140819-g3nk7s.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ios-widgetkit-20260226-140819-g3nk7s.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2598586EC0641B88E9FFCD56 /* ios_widgetkit_20260226_140819_g3nk7sApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios_widgetkit_20260226_140819_g3nk7sApp.swift; sourceTree = "<group>"; };
 		2D7CE416ABD28D8003B57C2C /* FocusPulseWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusPulseWidget.swift; sourceTree = "<group>"; };
 		81FD8CDD30A81DC22D353C36 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
-		8F75C02DC85D89833877183D /* ios-widgetkit-20260226-140819-g3nk7sWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "ios-widgetkit-20260226-140819-g3nk7sWidget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F75C02DC85D89833877183D /* ios-widgetkit-20260226-140819-g3nk7sWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "ios-widgetkit-20260226-140819-g3nk7sWidget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FBF87D6C97E8F88D0CA364A /* PomodoroAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroAppIntents.swift; sourceTree = "<group>"; };
 		9D9B483DE2DC21445B3E44C1 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		A746EC8896D0981174989118 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -145,14 +145,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-					2A7813F9A18C08249EFEAE43 = {
-						DevelopmentTeam = "";
-					};
-					31758D8CD456DD6DC0663284 = {
-						DevelopmentTeam = "";
-					};
-				};
 			};
 			buildConfigurationList = 427EB572D0792E092A22575D /* Build configuration list for PBXProject "ios-widgetkit-20260226-140819-g3nk7s" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -164,7 +156,6 @@
 			);
 			mainGroup = CEBD2D00471992408C2E7DE1;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -212,7 +203,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = N3X2H33TR7;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -228,7 +219,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = N3X2H33TR7;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -245,7 +236,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = N3X2H33TR7;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -327,7 +318,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = N3X2H33TR7;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
