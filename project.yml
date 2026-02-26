@@ -15,6 +15,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ryankaya.ioswidgetkit20260226140819g3nk7s
         INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
         DEVELOPMENT_TEAM: ""
     dependencies:
       - target: ios-widgetkit-20260226-140819-g3nk7sWidget
@@ -27,4 +28,5 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ryankaya.ioswidgetkit20260226140819g3nk7s.widget
         INFOPLIST_FILE: WidgetExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: WidgetExtension/Widget.entitlements
         DEVELOPMENT_TEAM: ""

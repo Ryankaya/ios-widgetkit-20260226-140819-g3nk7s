@@ -14,7 +14,12 @@ SwiftUI Pomodoro app + WidgetKit extension.
 
 ## Widget
 - Includes a WidgetKit extension with a timeline-based "Focus Pulse" widget.
-- Widget rotates motivational focus prompts hourly.
+- Widget now shows:
+  - current phase (Focus / Short Break)
+  - active task name
+  - live countdown while timer is running
+  - active task completed Pomodoro count
+- App + widget share state through an App Group.
 
 ## Apple Documentation Used
 - https://developer.apple.com/documentation/widgetkit

@@ -1,58 +1,6 @@
 import Foundation
-
-struct PomodoroTask: Identifiable, Equatable {
-    let id: UUID
-    var title: String
-    var isCompleted: Bool
-    var completedPomodoros: Int
-
-    init(id: UUID = UUID(), title: String, isCompleted: Bool = false, completedPomodoros: Int = 0) {
-        self.id = id
-        self.title = title
-        self.isCompleted = isCompleted
-        self.completedPomodoros = completedPomodoros
-    }
-}
-
-struct PomodoroProject: Identifiable, Equatable {
-    let id: UUID
-    var name: String
-    var tasks: [PomodoroTask]
-
-    init(id: UUID = UUID(), name: String, tasks: [PomodoroTask] = []) {
-        self.id = id
-        self.name = name
-        self.tasks = tasks
-    }
-}
-
-enum PomodoroPhase: CaseIterable {
-    case focus
-    case shortBreak
-    case longBreak
-
-    var title: String {
-        switch self {
-        case .focus:
-            return "Focus"
-        case .shortBreak:
-            return "Short Break"
-        case .longBreak:
-            return "Long Break"
-        }
-    }
-
-    var duration: Int {
-        switch self {
-        case .focus:
-            return 25 * 60
-        case .shortBreak:
-            return 5 * 60
-        case .longBreak:
-            return 15 * 60
-        }
-    }
-}
+import SwiftUI
+import WidgetKit
 
 @MainActor
 final class PomodoroViewModel: ObservableObject {
@@ -66,8 +14,32 @@ final class PomodoroViewModel: ObservableObject {
     @Published var projectDraft = ""
     @Published var activeTaskID: UUID?
 
-    private var completedFocusSessions = 0
     private var timerTask: Task<Void, Never>?
+    private var sessionEndDate: Date?
+
+    private let appStateKey = "pomodoro_state_v1"
+    private let appGroupID = "group.com.ryankaya.ioswidgetkit20260226140819g3nk7s"
+    private let widgetKind = "FocusPulseWidget"
+
+    private enum SharedKeys {
+        static let phase = "pomodoro_phase"
+        static let isRunning = "pomodoro_is_running"
+        static let remainingSeconds = "pomodoro_remaining_seconds"
+        static let sessionEndTimestamp = "pomodoro_session_end_timestamp"
+        static let projectName = "pomodoro_project_name"
+        static let taskTitle = "pomodoro_task_title"
+        static let taskPomodoros = "pomodoro_task_pomodoros"
+    }
+
+    init() {
+        loadState()
+        ensureSeedData()
+        syncWidgetSnapshot(reload: true)
+    }
+
+    deinit {
+        timerTask?.cancel()
+    }
 
     var timerText: String {
         let minutes = remainingSeconds / 60
@@ -93,6 +65,8 @@ final class PomodoroViewModel: ObservableObject {
             stopTimer()
         } else {
             isRunning = true
+            sessionEndDate = Date().addingTimeInterval(TimeInterval(remainingSeconds))
+            syncWidgetSnapshot(reload: true)
             startTimer()
         }
     }
@@ -100,16 +74,22 @@ final class PomodoroViewModel: ObservableObject {
     func resetCurrentPhase() {
         stopTimer()
         remainingSeconds = phase.duration
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     func skipToNextPhase() {
         stopTimer()
         advancePhase()
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     func selectProject(_ id: UUID) {
         selectedProjectID = id
         activeTaskID = nil
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     func addProject() {
@@ -120,6 +100,8 @@ final class PomodoroViewModel: ObservableObject {
         projects.append(newProject)
         selectedProjectID = newProject.id
         projectDraft = ""
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     func addTask() {
@@ -130,6 +112,8 @@ final class PomodoroViewModel: ObservableObject {
             project.tasks.append(PomodoroTask(title: trimmed))
         }
         taskDraft = ""
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     func deleteTasks(at offsets: IndexSet) {
@@ -140,6 +124,8 @@ final class PomodoroViewModel: ObservableObject {
            !selectedProjectTasks.contains(where: { $0.id == activeTaskID }) {
             self.activeTaskID = nil
         }
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     func toggleTask(_ id: UUID) {
@@ -147,10 +133,14 @@ final class PomodoroViewModel: ObservableObject {
             guard let index = project.tasks.firstIndex(where: { $0.id == id }) else { return }
             project.tasks[index].isCompleted.toggle()
         }
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     func setActiveTask(_ id: UUID) {
         activeTaskID = id
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     private func startTimer() {
@@ -168,8 +158,10 @@ final class PomodoroViewModel: ObservableObject {
 
     private func stopTimer() {
         isRunning = false
+        sessionEndDate = nil
         timerTask?.cancel()
         timerTask = nil
+        syncWidgetSnapshot(reload: true)
     }
 
     private func tick() {
@@ -183,27 +175,16 @@ final class PomodoroViewModel: ObservableObject {
 
     private func handlePhaseCompletion() {
         stopTimer()
-
         if phase == .focus {
-            completedFocusSessions += 1
             incrementActiveTaskPomodoros()
         }
-
         advancePhase()
+        saveState()
+        syncWidgetSnapshot(reload: true)
     }
 
     private func advancePhase() {
-        switch phase {
-        case .focus:
-            if completedFocusSessions % 4 == 0 {
-                phase = .longBreak
-            } else {
-                phase = .shortBreak
-            }
-        case .shortBreak, .longBreak:
-            phase = .focus
-        }
-
+        phase = phase.next
         remainingSeconds = phase.duration
     }
 
@@ -221,5 +202,73 @@ final class PomodoroViewModel: ObservableObject {
             return
         }
         update(&projects[index])
+    }
+
+    private func ensureSeedData() {
+        if projects.isEmpty {
+            projects = [
+                PomodoroProject(
+                    name: "Default Project",
+                    tasks: [
+                        PomodoroTask(title: "Plan top 3 tasks"),
+                        PomodoroTask(title: "Run one 25-minute focus sprint")
+                    ]
+                )
+            ]
+        }
+
+        if selectedProjectID == nil || projects.contains(where: { $0.id == selectedProjectID }) == false {
+            selectedProjectID = projects.first?.id
+        }
+
+        if activeTaskID == nil || selectedProjectTasks.contains(where: { $0.id == activeTaskID }) == false {
+            activeTaskID = selectedProjectTasks.first?.id
+        }
+
+        saveState()
+    }
+
+    private func saveState() {
+        let persisted = PersistedPomodoroState(
+            projects: projects,
+            selectedProjectID: selectedProjectID,
+            activeTaskID: activeTaskID
+        )
+        guard let data = try? JSONEncoder().encode(persisted) else { return }
+        UserDefaults.standard.set(data, forKey: appStateKey)
+    }
+
+    private func loadState() {
+        guard
+            let data = UserDefaults.standard.data(forKey: appStateKey),
+            let persisted = try? JSONDecoder().decode(PersistedPomodoroState.self, from: data)
+        else {
+            return
+        }
+
+        projects = persisted.projects
+        selectedProjectID = persisted.selectedProjectID
+        activeTaskID = persisted.activeTaskID
+    }
+
+    private func syncWidgetSnapshot(reload: Bool) {
+        guard let sharedDefaults = UserDefaults(suiteName: appGroupID) else { return }
+
+        sharedDefaults.set(phase.rawValue, forKey: SharedKeys.phase)
+        sharedDefaults.set(isRunning, forKey: SharedKeys.isRunning)
+        sharedDefaults.set(remainingSeconds, forKey: SharedKeys.remainingSeconds)
+        sharedDefaults.set(sessionEndDate?.timeIntervalSince1970 ?? 0, forKey: SharedKeys.sessionEndTimestamp)
+        sharedDefaults.set(selectedProject?.name ?? "No Project", forKey: SharedKeys.projectName)
+        sharedDefaults.set(activeTask?.title ?? "No Active Task", forKey: SharedKeys.taskTitle)
+        sharedDefaults.set(activeTask?.completedPomodoros ?? 0, forKey: SharedKeys.taskPomodoros)
+
+        if reload {
+            WidgetCenter.shared.reloadTimelines(ofKind: widgetKind)
+        }
+    }
+
+    private var selectedProject: PomodoroProject? {
+        guard let selectedProjectID else { return nil }
+        return projects.first(where: { $0.id == selectedProjectID })
     }
 }

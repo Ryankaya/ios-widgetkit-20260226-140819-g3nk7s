@@ -12,6 +12,7 @@
 		2EAA0DDE676185F08964127E /* PomodoroModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB04838F8FA61DAFF74DDB3B /* PomodoroModels.swift */; };
 		3D888B4BEDC84D5319CEDD8A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023887BD17025775D0FCBA07 /* ContentView.swift */; };
 		6317B5789A31794F7A4C4178 /* PomodoroViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE6FD0C2CC3281AD7D0C0C85 /* PomodoroViewModel.swift */; };
+		DBAFA74E78F6C55924ABA8B5 /* PomodoroAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FBF87D6C97E8F88D0CA364A /* PomodoroAppIntents.swift */; };
 		EDF8E11C4CEA6FE12ECE6278 /* ios_widgetkit_20260226_140819_g3nk7sApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2598586EC0641B88E9FFCD56 /* ios_widgetkit_20260226_140819_g3nk7sApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -44,7 +45,10 @@
 		16F738FCFF0D043BE59F7170 /* ios-widgetkit-20260226-140819-g3nk7s.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "ios-widgetkit-20260226-140819-g3nk7s.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2598586EC0641B88E9FFCD56 /* ios_widgetkit_20260226_140819_g3nk7sApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios_widgetkit_20260226_140819_g3nk7sApp.swift; sourceTree = "<group>"; };
 		2D7CE416ABD28D8003B57C2C /* FocusPulseWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusPulseWidget.swift; sourceTree = "<group>"; };
+		81FD8CDD30A81DC22D353C36 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		8F75C02DC85D89833877183D /* ios-widgetkit-20260226-140819-g3nk7sWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "ios-widgetkit-20260226-140819-g3nk7sWidget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FBF87D6C97E8F88D0CA364A /* PomodoroAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroAppIntents.swift; sourceTree = "<group>"; };
+		9D9B483DE2DC21445B3E44C1 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		A746EC8896D0981174989118 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AB04838F8FA61DAFF74DDB3B /* PomodoroModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroModels.swift; sourceTree = "<group>"; };
 		AE6FD0C2CC3281AD7D0C0C85 /* PomodoroViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroViewModel.swift; sourceTree = "<group>"; };
@@ -55,9 +59,11 @@
 		1DF228039D9C6A5F392D61F3 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				81FD8CDD30A81DC22D353C36 /* App.entitlements */,
 				023887BD17025775D0FCBA07 /* ContentView.swift */,
 				A746EC8896D0981174989118 /* Info.plist */,
 				2598586EC0641B88E9FFCD56 /* ios_widgetkit_20260226_140819_g3nk7sApp.swift */,
+				8FBF87D6C97E8F88D0CA364A /* PomodoroAppIntents.swift */,
 				AB04838F8FA61DAFF74DDB3B /* PomodoroModels.swift */,
 				AE6FD0C2CC3281AD7D0C0C85 /* PomodoroViewModel.swift */,
 			);
@@ -78,6 +84,7 @@
 			children = (
 				2D7CE416ABD28D8003B57C2C /* FocusPulseWidget.swift */,
 				EB1EABC664EE8DA09BD3926A /* Info.plist */,
+				9D9B483DE2DC21445B3E44C1 /* Widget.entitlements */,
 			);
 			path = WidgetExtension;
 			sourceTree = "<group>";
@@ -181,6 +188,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3D888B4BEDC84D5319CEDD8A /* ContentView.swift in Sources */,
+				DBAFA74E78F6C55924ABA8B5 /* PomodoroAppIntents.swift in Sources */,
 				2EAA0DDE676185F08964127E /* PomodoroModels.swift in Sources */,
 				6317B5789A31794F7A4C4178 /* PomodoroViewModel.swift in Sources */,
 				EDF8E11C4CEA6FE12ECE6278 /* ios_widgetkit_20260226_140819_g3nk7sApp.swift in Sources */,
@@ -202,6 +210,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = App/Info.plist;
@@ -218,6 +227,7 @@
 		2A58F57CFE997B4938F8E94A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -234,6 +244,7 @@
 		44EC26BBA57CD9AD8B123412 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -314,6 +325,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = App/Info.plist;
